@@ -6,6 +6,12 @@ This is a package for simulating Gaia astrometry at the epoch level. Install it 
 pip install gaiamock
 ```
 
+## DR4 development version
+
+The `dr4` branch of [gaiamock_dr4](https://github.com/NatsukoYamaguchi/gaiamock_dr4) contains the DR4 mock-source and orbit-selection workflow. It adds DR4 noise calibration, coverage and quality cuts, scan-angle checks, runner-up period tests, and rules A/B.
+
+The original `gaiamock` interface is still preserved, including the `data_release` option and support for older release workflows. Use the original functions when you need that general interface; use the DR4 modules and `fit_dr4_mock` or `run_dr4_pipeline` for the DR4-specific workflow. Both use the same underlying orbit fitter.
+
 Binary wheels include GSL and are available for Linux (Intel/AMD and ARM64) and macOS 15 or later (Intel and Apple Silicon). After installation, download the scanning-law data as described in step (3) below. If pip needs to build from source, or you want to install the development version, follow steps (1) and (2).
 
 (1) If you don't already have it installed, install [GSL](https://www.gnu.org/software/gsl/), which is needed to compile gaiamock's C code. For example:
