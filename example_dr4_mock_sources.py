@@ -2,7 +2,7 @@
 """Example: Generate mock binary observations with integrated DR4 pipeline.
 
 This reproduces the workflow from dr4_orbit_selection_function_20261202/code/example_mock_source.py
-but using the gaiamock4 integrated API.
+but using the gaiamock_dr4 integrated API.
 """
 import numpy as np
 import pandas as pd

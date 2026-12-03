@@ -42,7 +42,7 @@ Provide a separate development repository based on the version used by the
 DR4 production orbit pipeline.
 \paragraph{Changes.}
 Created the fork
-\url{https://github.com/NatsukoYamaguchi/gaiamock4}
+\url{https://github.com/NatsukoYamaguchi/gaiamock_dr4}
 and a separate local checkout. Created and pushed branch \texttt{dr4} at
 \texttt{be0b9a0}. The \texttt{origin} remote points to the personal fork;
 \texttt{upstream} points to the original repository for fetching, with its
@@ -397,11 +397,11 @@ described in the next subsection.
 \paragraph{Reproduction.}
 From the repository root, run
 \begin{verbatim}
-cd gaiamock4
+cd gaiamock_dr4
 python validation_dr4/validate_noise.py
 \end{verbatim}
 This requires the gaiamock-dev environment, the sibling reference bundle,
-and the gaiamock4 fork on the Python path. By default it uses 16 realizations
+and the gaiamock_dr4 fork on the Python path. By default it uses 16 realizations
 per test case; pass \texttt{--n-realizations N} to override. The output JSON
 is written to \path{validation_dr4/noise_results.json}.
 
