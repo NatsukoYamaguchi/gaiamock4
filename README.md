@@ -25,12 +25,12 @@ Binary wheels include GSL and are available for Linux (Intel/AMD and ARM64) and 
 
 (2) Install gaiamock with pip:
 ```
-pip install git+https://github.com/kareemelbadry/gaiamock.git
+pip install git+https://github.com/NatsukoYamaguchi/gaiamock_dr4.git
 ```
 or, if you want to edit the code, clone this repository and install it in editable mode:
 ```
-git clone https://github.com/kareemelbadry/gaiamock.git
-cd gaiamock
+git clone https://github.com/NatsukoYamaguchi/gaiamock_dr4.git
+cd gaiamock_dr4
 pip install -e .
 ```
 This installs the required packages (numpy, matplotlib, astropy, healpy, and joblib) and compiles kepler_solve_astrometry.c. GSL is found automatically if `gsl-config` is on your PATH or GSL is in a standard location (Homebrew, conda, /usr/local, /usr). If yours is somewhere else, point pip at it with `GSL_DIR=/path/to/gsl pip install ...`, where /path/to/gsl is the directory containing include/gsl/.
@@ -65,7 +65,7 @@ A simple bash submission script to run on a cluster is provided in docs/example_
 
 This code is regularly updated and includes functionality beyond what is shown in the demo. If you have questions, or if you spot a bug, please contact me at kelbadry@caltech.edu. 
 
-The release distribution is licensed under GPL-3.0-or-later because it links to GNU GSL. The original MIT notice for gaiamock-authored source is retained. Each official wheel includes the complete corresponding source for gaiamock and its bundled GSL in `gaiamock/_sources/`. See [THIRD_PARTY_NOTICES](https://github.com/kareemelbadry/gaiamock/blob/main/THIRD_PARTY_NOTICES) for license details and rebuild instructions.
+The release distribution is licensed under GPL-3.0-or-later because it links to GNU GSL. The original MIT notice for gaiamock-authored source is retained. Each official wheel includes the complete corresponding source for gaiamock and its bundled GSL in `gaiamock/_sources/`. See [THIRD_PARTY_NOTICES](https://github.com/NatsukoYamaguchi/gaiamock_dr4/blob/dr4/THIRD_PARTY_NOTICES) for license details and rebuild instructions.
 
 # A modified version to predict RUWE more reliably for small orbits and single stars
 
