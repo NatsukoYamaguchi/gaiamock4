@@ -1,0 +1,910 @@
+[
+  {
+    "case": "strong",
+    "seed": 20261210,
+    "source_metadata": {
+      "model": "dr4-mock-source-integrated-v1",
+      "epoch_error_scale": 1.0657899426576405,
+      "position": {
+        "ra": 150.0,
+        "dec": 30.0
+      },
+      "magnitude": {
+        "G": 15.55,
+        "bp_rp": 1.0
+      },
+      "astrometry": {
+        "parallax": 2.0,
+        "pmra": 2.0,
+        "pmdec": -1.0
+      },
+      "orbit": {
+        "period_days": 220.0,
+        "ecc": 0.3,
+        "a0_mas": 2.0,
+        "inc": 0.9,
+        "Omega": 0.7,
+        "omega": 1.3,
+        "phi_peri": 1.1
+      },
+      "noise": {
+        "k_scale": 1.0657899426576405,
+        "k_fallback": false,
+        "formal_error_mas": 0.096167,
+        "ccd_mask": 80,
+        "noise_model_provenance": {
+          "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/dr4_orbit_selection_function_20261202/tables/epoch_error_vs_G.csv": "946acddc17ba8ec7dfc3208d35550918174dcc38a15209e2881d19c1b869a2c2",
+          "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/dr4_orbit_selection_function_20261202/code/reference/epoch_refit_20261117/lookup.py": "d0d4161d69e47537baf91c8741c1aac55cf32d3d4cb168ca1eb35114aea15b69",
+          "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/dr4_orbit_selection_function_20261202/code/reference/epoch_refit_20261117/epoch_scales.fits": "8c6ed7eb3d3c52b4e84604929ded9b68b4d0864c0a82e149a21951a2ae8854a5",
+          "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/dr4_orbit_selection_function_20261202/code/reference/epoch_refit_20261117/dr4_rc3_fig6_u0_bins.csv": "091e35a2967e9eeb681a6518b418cc26ff79f13d2dbeedc707be0685a4ab3639"
+        }
+      },
+      "epochs": {
+        "n_accepted": 63,
+        "n_predicted": 79,
+        "vis_accepted": 33,
+        "vis_predicted": 36,
+        "density_class": "3e3-1e4",
+        "retention_probability": 0.80723,
+        "retention_table_sha256": "7a40731c457b369aed9eb06748c37963f281e78b0d7de43644494b1514271172"
+      },
+      "coverage": {
+        "covered": true,
+        "n_epochs_min": 13,
+        "n_visibility_periods_min": 12
+      }
+    },
+    "result": {
+      "source_id": "strong",
+      "n_epochs": 63,
+      "visibility_periods": 33,
+      "covered": true,
+      "triage_pass": true,
+      "chi2_5": 6340.754130578727,
+      "chi2nu5": 109.32334707894357,
+      "triage_threshold": 1.3,
+      "epoch_error_scale": 1.0657899426576405,
+      "orbit": {
+        "res": [
+          2.001722038069471,
+          0.028693658375476626,
+          -0.27722797081992284,
+          0.14797584328817007,
+          1.3020580390512826,
+          0.0922502579845551,
+          -1.7121162360856845,
+          0.05754354235440674,
+          -0.9091353456858574,
+          0.12210040685771799,
+          220.09751166929314,
+          0.2272173977171313,
+          1.051317738798525,
+          0.08718868926930333,
+          0.32364062645714975,
+          0.02445026813999359,
+          51.49021104065757,
+          1.9962701460690417,
+          0.03885681150284872,
+          33.0,
+          63.0,
+          0.76841568446485,
+          3.6865552539516253
+        ],
+        "parameters": [
+          0.05978950387500272,
+          0.00220101214236867,
+          2.001722038069471,
+          1.9996655517347246,
+          -1.0133579912830304,
+          220.09751166929314,
+          0.32364062645714975,
+          1.051317738798525,
+          -0.27722797081992284,
+          1.3020580390512826,
+          -1.7121162360856845,
+          -0.9091353456858574
+        ],
+        "period_days": 220.09751166929314,
+        "a0_mas": 1.9962701460690417,
+        "sigma_a0_mas": 0.03885681150284872,
+        "parallax_fitted_mas": 2.001722038069471,
+        "sigma_parallax_mas": 0.028693658375476626,
+        "search_boundary": false,
+        "chi2_orbit": 74.81172989079383,
+        "reduced_chi2_orbit": 1.4668966645253692,
+        "uncertainty_valid": true
+      },
+      "rule_A": true,
+      "rule_B": true,
+      "selection_status": "evaluated",
+      "runner_up": [
+        220.09751166929314,
+        1.051317738798525,
+        0.32364062645714975,
+        74.81172989079377,
+        21.14852983822369,
+        2.061201866052063,
+        0.9899999999999977,
+        2425.092855001021
+      ],
+      "gap": 2350.281125110227,
+      "runner_up_period": 21.14852983822369,
+      "period_class": 0,
+      "first_pass": true,
+      "first_pass_checks": {
+        "a0_significance": true,
+        "parallax_significance": true,
+        "reduced_chi2": true,
+        "uncertainty_valid": true,
+        "away_from_search_boundary": true
+      },
+      "scan_angle": {
+        "scan_angle_tested": true,
+        "scan_angle_flag": false,
+        "scan_angle_pass": true,
+        "scan_angle_status": "tested",
+        "scan_angle_error": "",
+        "scan_angle_cpu_seconds": 0.0011027560000003156,
+        "scan_angle_wall_seconds": 0.001112532801926136,
+        "scan_angle_delta_bic": 4189.336485015754,
+        "scan_angle_bic_orbit": -46.70644610645331,
+        "scan_angle_bic_scan": 4142.6300389093,
+        "scan_angle_best_harmonic": 9,
+        "scan_angle_formal_chi2": 74.81172989079383,
+        "scan_angle_delta_bic_h3": 5919.920202365804,
+        "scan_angle_delta_bic_h5": 5448.387864499584,
+        "scan_angle_delta_bic_h7": 4848.593033163734,
+        "scan_angle_delta_bic_h9": 4189.336485015754
+      },
+      "status": "orbital",
+      "design_rank": 5
+    }
+  },
+  {
+    "case": "single_star",
+    "seed": 20261211,
+    "source_metadata": {
+      "model": "dr4-mock-source-integrated-v1",
+      "epoch_error_scale": 1.0657899426576405,
+      "position": {
+        "ra": 150.0,
+        "dec": 30.0
+      },
+      "magnitude": {
+        "G": 15.55,
+        "bp_rp": 1.0
+      },
+      "astrometry": {
+        "parallax": 2.0,
+        "pmra": 2.0,
+        "pmdec": -1.0
+      },
+      "orbit": {
+        "period_days": 220.0,
+        "ecc": 0.3,
+        "a0_mas": 0.0,
+        "inc": 0.9,
+        "Omega": 0.7,
+        "omega": 1.3,
+        "phi_peri": 1.1
+      },
+      "noise": {
+        "k_scale": 1.0657899426576405,
+        "k_fallback": false,
+        "formal_error_mas": 0.096167,
+        "ccd_mask": 80,
+        "noise_model_provenance": {
+          "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/dr4_orbit_selection_function_20261202/tables/epoch_error_vs_G.csv": "946acddc17ba8ec7dfc3208d35550918174dcc38a15209e2881d19c1b869a2c2",
+          "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/dr4_orbit_selection_function_20261202/code/reference/epoch_refit_20261117/lookup.py": "d0d4161d69e47537baf91c8741c1aac55cf32d3d4cb168ca1eb35114aea15b69",
+          "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/dr4_orbit_selection_function_20261202/code/reference/epoch_refit_20261117/epoch_scales.fits": "8c6ed7eb3d3c52b4e84604929ded9b68b4d0864c0a82e149a21951a2ae8854a5",
+          "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/dr4_orbit_selection_function_20261202/code/reference/epoch_refit_20261117/dr4_rc3_fig6_u0_bins.csv": "091e35a2967e9eeb681a6518b418cc26ff79f13d2dbeedc707be0685a4ab3639"
+        }
+      },
+      "epochs": {
+        "n_accepted": 61,
+        "n_predicted": 79,
+        "vis_accepted": 34,
+        "vis_predicted": 36,
+        "density_class": "3e3-1e4",
+        "retention_probability": 0.80723,
+        "retention_table_sha256": "7a40731c457b369aed9eb06748c37963f281e78b0d7de43644494b1514271172"
+      },
+      "coverage": {
+        "covered": true,
+        "n_epochs_min": 13,
+        "n_visibility_periods_min": 12
+      }
+    },
+    "result": {
+      "source_id": "single_star",
+      "n_epochs": 61,
+      "visibility_periods": 34,
+      "covered": true,
+      "triage_pass": false,
+      "chi2_5": 70.74698429568464,
+      "chi2nu5": 1.2633390052800828,
+      "triage_threshold": 1.3,
+      "epoch_error_scale": 1.0657899426576405,
+      "orbit": null,
+      "rule_A": false,
+      "rule_B": false,
+      "selection_status": "not_first_pass",
+      "runner_up": null,
+      "gap": null,
+      "runner_up_period": null,
+      "period_class": null,
+      "first_pass": false,
+      "first_pass_checks": null,
+      "scan_angle": {
+        "scan_angle_tested": false,
+        "scan_angle_flag": false,
+        "scan_angle_pass": false,
+        "scan_angle_status": "not_first_pass",
+        "scan_angle_error": "",
+        "scan_angle_cpu_seconds": 0.0,
+        "scan_angle_wall_seconds": 0.0,
+        "scan_angle_delta_bic": null,
+        "scan_angle_bic_orbit": null,
+        "scan_angle_bic_scan": null,
+        "scan_angle_best_harmonic": null,
+        "scan_angle_formal_chi2": null,
+        "scan_angle_delta_bic_h3": null,
+        "scan_angle_delta_bic_h5": null,
+        "scan_angle_delta_bic_h7": null,
+        "scan_angle_delta_bic_h9": null
+      },
+      "status": "triage_rejected",
+      "design_rank": 5
+    }
+  },
+  {
+    "case": "weak",
+    "seed": 20261212,
+    "source_metadata": {
+      "model": "dr4-mock-source-integrated-v1",
+      "epoch_error_scale": 1.0315060357645058,
+      "position": {
+        "ra": 150.0,
+        "dec": 30.0
+      },
+      "magnitude": {
+        "G": 17.55,
+        "bp_rp": 1.0
+      },
+      "astrometry": {
+        "parallax": 2.0,
+        "pmra": 2.0,
+        "pmdec": -1.0
+      },
+      "orbit": {
+        "period_days": 430.0,
+        "ecc": 0.3,
+        "a0_mas": 0.04,
+        "inc": 0.9,
+        "Omega": 0.7,
+        "omega": 1.3,
+        "phi_peri": 1.1
+      },
+      "noise": {
+        "k_scale": 1.0315060357645058,
+        "k_fallback": false,
+        "formal_error_mas": 0.27189,
+        "ccd_mask": 80,
+        "noise_model_provenance": {
+          "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/dr4_orbit_selection_function_20261202/tables/epoch_error_vs_G.csv": "946acddc17ba8ec7dfc3208d35550918174dcc38a15209e2881d19c1b869a2c2",
+          "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/dr4_orbit_selection_function_20261202/code/reference/epoch_refit_20261117/lookup.py": "d0d4161d69e47537baf91c8741c1aac55cf32d3d4cb168ca1eb35114aea15b69",
+          "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/dr4_orbit_selection_function_20261202/code/reference/epoch_refit_20261117/epoch_scales.fits": "8c6ed7eb3d3c52b4e84604929ded9b68b4d0864c0a82e149a21951a2ae8854a5",
+          "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/dr4_orbit_selection_function_20261202/code/reference/epoch_refit_20261117/dr4_rc3_fig6_u0_bins.csv": "091e35a2967e9eeb681a6518b418cc26ff79f13d2dbeedc707be0685a4ab3639"
+        }
+      },
+      "epochs": {
+        "n_accepted": 72,
+        "n_predicted": 79,
+        "vis_accepted": 35,
+        "vis_predicted": 36,
+        "density_class": "3e3-1e4",
+        "retention_probability": 0.81953,
+        "retention_table_sha256": "7a40731c457b369aed9eb06748c37963f281e78b0d7de43644494b1514271172"
+      },
+      "coverage": {
+        "covered": true,
+        "n_epochs_min": 13,
+        "n_visibility_periods_min": 12
+      }
+    },
+    "result": {
+      "source_id": "weak",
+      "n_epochs": 72,
+      "visibility_periods": 35,
+      "covered": true,
+      "triage_pass": false,
+      "chi2_5": 64.63186599355436,
+      "chi2nu5": 0.9646547163217069,
+      "triage_threshold": 1.3,
+      "epoch_error_scale": 1.0315060357645058,
+      "orbit": null,
+      "rule_A": false,
+      "rule_B": false,
+      "selection_status": "not_first_pass",
+      "runner_up": null,
+      "gap": null,
+      "runner_up_period": null,
+      "period_class": null,
+      "first_pass": false,
+      "first_pass_checks": null,
+      "scan_angle": {
+        "scan_angle_tested": false,
+        "scan_angle_flag": false,
+        "scan_angle_pass": false,
+        "scan_angle_status": "not_first_pass",
+        "scan_angle_error": "",
+        "scan_angle_cpu_seconds": 0.0,
+        "scan_angle_wall_seconds": 0.0,
+        "scan_angle_delta_bic": null,
+        "scan_angle_bic_orbit": null,
+        "scan_angle_bic_scan": null,
+        "scan_angle_best_harmonic": null,
+        "scan_angle_formal_chi2": null,
+        "scan_angle_delta_bic_h3": null,
+        "scan_angle_delta_bic_h5": null,
+        "scan_angle_delta_bic_h7": null,
+        "scan_angle_delta_bic_h9": null
+      },
+      "status": "triage_rejected",
+      "design_rank": 5
+    }
+  },
+  {
+    "case": "annual",
+    "seed": 20261213,
+    "source_metadata": {
+      "model": "dr4-mock-source-integrated-v1",
+      "epoch_error_scale": 1.0478509449624487,
+      "position": {
+        "ra": 150.0,
+        "dec": 30.0
+      },
+      "magnitude": {
+        "G": 16.55,
+        "bp_rp": 1.0
+      },
+      "astrometry": {
+        "parallax": 2.0,
+        "pmra": 2.0,
+        "pmdec": -1.0
+      },
+      "orbit": {
+        "period_days": 365.25,
+        "ecc": 0.2,
+        "a0_mas": 0.5,
+        "inc": 0.9,
+        "Omega": 0.7,
+        "omega": 1.3,
+        "phi_peri": 1.1
+      },
+      "noise": {
+        "k_scale": 1.0478509449624487,
+        "k_fallback": false,
+        "formal_error_mas": 0.15742,
+        "ccd_mask": 80,
+        "noise_model_provenance": {
+          "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/dr4_orbit_selection_function_20261202/tables/epoch_error_vs_G.csv": "946acddc17ba8ec7dfc3208d35550918174dcc38a15209e2881d19c1b869a2c2",
+          "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/dr4_orbit_selection_function_20261202/code/reference/epoch_refit_20261117/lookup.py": "d0d4161d69e47537baf91c8741c1aac55cf32d3d4cb168ca1eb35114aea15b69",
+          "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/dr4_orbit_selection_function_20261202/code/reference/epoch_refit_20261117/epoch_scales.fits": "8c6ed7eb3d3c52b4e84604929ded9b68b4d0864c0a82e149a21951a2ae8854a5",
+          "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/dr4_orbit_selection_function_20261202/code/reference/epoch_refit_20261117/dr4_rc3_fig6_u0_bins.csv": "091e35a2967e9eeb681a6518b418cc26ff79f13d2dbeedc707be0685a4ab3639"
+        }
+      },
+      "epochs": {
+        "n_accepted": 65,
+        "n_predicted": 79,
+        "vis_accepted": 32,
+        "vis_predicted": 36,
+        "density_class": "3e3-1e4",
+        "retention_probability": 0.81957,
+        "retention_table_sha256": "7a40731c457b369aed9eb06748c37963f281e78b0d7de43644494b1514271172"
+      },
+      "coverage": {
+        "covered": true,
+        "n_epochs_min": 13,
+        "n_visibility_periods_min": 12
+      }
+    },
+    "result": {
+      "source_id": "annual",
+      "n_epochs": 65,
+      "visibility_periods": 32,
+      "covered": true,
+      "triage_pass": true,
+      "chi2_5": 233.67012150330217,
+      "chi2nu5": 3.894502025055036,
+      "triage_threshold": 1.3,
+      "epoch_error_scale": 1.0478509449624487,
+      "orbit": {
+        "res": [
+          1.9154911436434705,
+          0.4623898745644995,
+          -0.1868168940409294,
+          0.3582417569809963,
+          0.183972103798583,
+          0.21007579813784644,
+          -0.4699689668568721,
+          0.10296693996669001,
+          -0.1767837718712185,
+          0.4154174023002039,
+          367.26823903169634,
+          4.187455732707021,
+          1.3656315601699847,
+          0.5240382878915577,
+          0.3102427068800019,
+          0.26823330101014037,
+          63.46858211678676,
+          0.5172001401528343,
+          0.07266503673904735,
+          32.0,
+          65.0,
+          0.037538586303591776,
+          1.1563838190236042
+        ],
+        "parameters": [
+          -0.02605730148600335,
+          -0.021951866526378934,
+          1.9154911436434705,
+          2.0074558404710916,
+          -1.0231939228720404,
+          367.26823903169634,
+          0.3102427068800019,
+          1.3656315601699847,
+          -0.1868168940409294,
+          0.183972103798583,
+          -0.4699689668568721,
+          -0.1767837718712185
+        ],
+        "period_days": 367.26823903169634,
+        "a0_mas": 0.5172001401528343,
+        "sigma_a0_mas": 0.07266503673904735,
+        "parallax_fitted_mas": 1.9154911436434705,
+        "sigma_parallax_mas": 0.4623898745644995,
+        "search_boundary": false,
+        "chi2_orbit": 53.530050817233935,
+        "reduced_chi2_orbit": 1.0100009588157346,
+        "uncertainty_valid": true
+      },
+      "rule_A": false,
+      "rule_B": false,
+      "selection_status": "not_first_pass",
+      "runner_up": null,
+      "gap": null,
+      "runner_up_period": null,
+      "period_class": null,
+      "first_pass": false,
+      "first_pass_checks": {
+        "a0_significance": true,
+        "parallax_significance": false,
+        "reduced_chi2": true,
+        "uncertainty_valid": true,
+        "away_from_search_boundary": true
+      },
+      "scan_angle": {
+        "scan_angle_tested": false,
+        "scan_angle_flag": false,
+        "scan_angle_pass": false,
+        "scan_angle_status": "not_first_pass",
+        "scan_angle_error": "",
+        "scan_angle_cpu_seconds": 0.0,
+        "scan_angle_wall_seconds": 0.0,
+        "scan_angle_delta_bic": null,
+        "scan_angle_bic_orbit": null,
+        "scan_angle_bic_scan": null,
+        "scan_angle_best_harmonic": null,
+        "scan_angle_formal_chi2": null,
+        "scan_angle_delta_bic_h3": null,
+        "scan_angle_delta_bic_h5": null,
+        "scan_angle_delta_bic_h7": null,
+        "scan_angle_delta_bic_h9": null
+      },
+      "status": "orbital",
+      "design_rank": 5
+    }
+  },
+  {
+    "case": "eccentric",
+    "seed": 20261214,
+    "source_metadata": {
+      "model": "dr4-mock-source-integrated-v1",
+      "epoch_error_scale": 1.0657899426576405,
+      "position": {
+        "ra": 150.0,
+        "dec": 30.0
+      },
+      "magnitude": {
+        "G": 15.55,
+        "bp_rp": 1.0
+      },
+      "astrometry": {
+        "parallax": 2.0,
+        "pmra": 2.0,
+        "pmdec": -1.0
+      },
+      "orbit": {
+        "period_days": 130.0,
+        "ecc": 0.85,
+        "a0_mas": 1.0,
+        "inc": 0.9,
+        "Omega": 0.7,
+        "omega": 1.3,
+        "phi_peri": 1.1
+      },
+      "noise": {
+        "k_scale": 1.0657899426576405,
+        "k_fallback": false,
+        "formal_error_mas": 0.096167,
+        "ccd_mask": 80,
+        "noise_model_provenance": {
+          "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/dr4_orbit_selection_function_20261202/tables/epoch_error_vs_G.csv": "946acddc17ba8ec7dfc3208d35550918174dcc38a15209e2881d19c1b869a2c2",
+          "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/dr4_orbit_selection_function_20261202/code/reference/epoch_refit_20261117/lookup.py": "d0d4161d69e47537baf91c8741c1aac55cf32d3d4cb168ca1eb35114aea15b69",
+          "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/dr4_orbit_selection_function_20261202/code/reference/epoch_refit_20261117/epoch_scales.fits": "8c6ed7eb3d3c52b4e84604929ded9b68b4d0864c0a82e149a21951a2ae8854a5",
+          "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/dr4_orbit_selection_function_20261202/code/reference/epoch_refit_20261117/dr4_rc3_fig6_u0_bins.csv": "091e35a2967e9eeb681a6518b418cc26ff79f13d2dbeedc707be0685a4ab3639"
+        }
+      },
+      "epochs": {
+        "n_accepted": 66,
+        "n_predicted": 79,
+        "vis_accepted": 35,
+        "vis_predicted": 36,
+        "density_class": "3e3-1e4",
+        "retention_probability": 0.80723,
+        "retention_table_sha256": "7a40731c457b369aed9eb06748c37963f281e78b0d7de43644494b1514271172"
+      },
+      "coverage": {
+        "covered": true,
+        "n_epochs_min": 13,
+        "n_visibility_periods_min": 12
+      }
+    },
+    "result": {
+      "source_id": "eccentric",
+      "n_epochs": 66,
+      "visibility_periods": 35,
+      "covered": true,
+      "triage_pass": true,
+      "chi2_5": 724.5038704075695,
+      "chi2nu5": 11.877112629632286,
+      "triage_threshold": 1.3,
+      "epoch_error_scale": 1.0657899426576405,
+      "orbit": {
+        "res": [
+          1.9930382454030542,
+          0.030778037976421077,
+          -0.34102809529049344,
+          0.09609288371081268,
+          0.7332327955527136,
+          0.12242458912067643,
+          -3.0027241591954796,
+          16.8750030387913,
+          -2.100976154589276,
+          11.797470362509017,
+          129.96595009619352,
+          0.19666610197306714,
+          1.172009492914662,
+          0.06862931287488319,
+          0.99,
+          0.11262490626781671,
+          77.4703570587878,
+          3.667601170562657,
+          20.56702334352892,
+          35.0,
+          66.0,
+          -0.35665728106027905,
+          1.5062037869477094
+        ],
+        "parameters": [
+          0.29169685891463565,
+          -0.2885218487116335,
+          1.9930382454030542,
+          1.9968807193994471,
+          -1.0001990637602962,
+          129.96595009619352,
+          0.99,
+          1.172009492914662,
+          -0.34102809529049344,
+          0.7332327955527136,
+          -3.0027241591954796,
+          -2.100976154589276
+        ],
+        "period_days": 129.96595009619352,
+        "a0_mas": 3.667601170562657,
+        "sigma_a0_mas": 20.56702334352892,
+        "parallax_fitted_mas": 1.9930382454030542,
+        "sigma_parallax_mas": 0.030778037976421077,
+        "search_boundary": true,
+        "chi2_orbit": 41.97051572954215,
+        "reduced_chi2_orbit": 0.7772317727692991,
+        "uncertainty_valid": true
+      },
+      "rule_A": false,
+      "rule_B": false,
+      "selection_status": "not_first_pass",
+      "runner_up": null,
+      "gap": null,
+      "runner_up_period": null,
+      "period_class": null,
+      "first_pass": false,
+      "first_pass_checks": {
+        "a0_significance": false,
+        "parallax_significance": true,
+        "reduced_chi2": true,
+        "uncertainty_valid": true,
+        "away_from_search_boundary": false
+      },
+      "scan_angle": {
+        "scan_angle_tested": false,
+        "scan_angle_flag": false,
+        "scan_angle_pass": false,
+        "scan_angle_status": "not_first_pass",
+        "scan_angle_error": "",
+        "scan_angle_cpu_seconds": 0.0,
+        "scan_angle_wall_seconds": 0.0,
+        "scan_angle_delta_bic": null,
+        "scan_angle_bic_orbit": null,
+        "scan_angle_bic_scan": null,
+        "scan_angle_best_harmonic": null,
+        "scan_angle_formal_chi2": null,
+        "scan_angle_delta_bic_h3": null,
+        "scan_angle_delta_bic_h5": null,
+        "scan_angle_delta_bic_h7": null,
+        "scan_angle_delta_bic_h9": null
+      },
+      "status": "orbital",
+      "design_rank": 5
+    }
+  },
+  {
+    "case": "long_period",
+    "seed": 20261215,
+    "source_metadata": {
+      "model": "dr4-mock-source-integrated-v1",
+      "epoch_error_scale": 1.0657899426576405,
+      "position": {
+        "ra": 150.0,
+        "dec": 30.0
+      },
+      "magnitude": {
+        "G": 15.55,
+        "bp_rp": 1.0
+      },
+      "astrometry": {
+        "parallax": 2.0,
+        "pmra": 2.0,
+        "pmdec": -1.0
+      },
+      "orbit": {
+        "period_days": 4000.0,
+        "ecc": 0.4,
+        "a0_mas": 2.0,
+        "inc": 0.9,
+        "Omega": 0.7,
+        "omega": 1.3,
+        "phi_peri": 1.1
+      },
+      "noise": {
+        "k_scale": 1.0657899426576405,
+        "k_fallback": false,
+        "formal_error_mas": 0.096167,
+        "ccd_mask": 80,
+        "noise_model_provenance": {
+          "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/dr4_orbit_selection_function_20261202/tables/epoch_error_vs_G.csv": "946acddc17ba8ec7dfc3208d35550918174dcc38a15209e2881d19c1b869a2c2",
+          "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/dr4_orbit_selection_function_20261202/code/reference/epoch_refit_20261117/lookup.py": "d0d4161d69e47537baf91c8741c1aac55cf32d3d4cb168ca1eb35114aea15b69",
+          "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/dr4_orbit_selection_function_20261202/code/reference/epoch_refit_20261117/epoch_scales.fits": "8c6ed7eb3d3c52b4e84604929ded9b68b4d0864c0a82e149a21951a2ae8854a5",
+          "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/dr4_orbit_selection_function_20261202/code/reference/epoch_refit_20261117/dr4_rc3_fig6_u0_bins.csv": "091e35a2967e9eeb681a6518b418cc26ff79f13d2dbeedc707be0685a4ab3639"
+        }
+      },
+      "epochs": {
+        "n_accepted": 61,
+        "n_predicted": 79,
+        "vis_accepted": 30,
+        "vis_predicted": 36,
+        "density_class": "3e3-1e4",
+        "retention_probability": 0.80723,
+        "retention_table_sha256": "7a40731c457b369aed9eb06748c37963f281e78b0d7de43644494b1514271172"
+      },
+      "coverage": {
+        "covered": true,
+        "n_epochs_min": 13,
+        "n_visibility_periods_min": 12
+      }
+    },
+    "result": {
+      "source_id": "long_period",
+      "n_epochs": 61,
+      "visibility_periods": 30,
+      "covered": true,
+      "triage_pass": true,
+      "chi2_5": 1069.6808925752232,
+      "chi2nu5": 19.101444510271843,
+      "triage_threshold": 1.3,
+      "epoch_error_scale": 1.0657899426576405,
+      "orbit": {
+        "res": [
+          2.0099601318970035,
+          0.035191825354654274,
+          -0.3915114843737912,
+          7.3923349174551305,
+          4.217228375374902,
+          51.122942344617975,
+          -4.481003237531631,
+          44.88595704762921,
+          -2.0309190522069125,
+          5.0754088520390015,
+          10000.00000000001,
+          109324.26494361037,
+          0.4956921515767923,
+          5.727272247870401,
+          0.6105923017123346,
+          2.118244404219133,
+          46.422914265070915,
+          5.344872411338812,
+          51.15627515881233,
+          30.0,
+          61.0,
+          0.06317667014847497,
+          1.7603176429523988
+        ],
+        "parameters": [
+          -0.5530853503104993,
+          -1.393676672299283,
+          2.0099601318970035,
+          1.7403776761004597,
+          -0.501839948490125,
+          10000.00000000001,
+          0.6105923017123346,
+          0.4956921515767923,
+          -0.3915114843737912,
+          4.217228375374902,
+          -4.481003237531631,
+          -2.0309190522069125
+        ],
+        "period_days": 10000.00000000001,
+        "a0_mas": 5.344872411338812,
+        "sigma_a0_mas": 51.15627515881233,
+        "parallax_fitted_mas": 2.0099601318970035,
+        "sigma_parallax_mas": 0.035191825354654274,
+        "search_boundary": true,
+        "chi2_orbit": 50.28377010962708,
+        "reduced_chi2_orbit": 1.0261993899923894,
+        "uncertainty_valid": true
+      },
+      "rule_A": false,
+      "rule_B": false,
+      "selection_status": "not_first_pass",
+      "runner_up": null,
+      "gap": null,
+      "runner_up_period": null,
+      "period_class": null,
+      "first_pass": false,
+      "first_pass_checks": {
+        "a0_significance": false,
+        "parallax_significance": true,
+        "reduced_chi2": true,
+        "uncertainty_valid": true,
+        "away_from_search_boundary": false
+      },
+      "scan_angle": {
+        "scan_angle_tested": false,
+        "scan_angle_flag": false,
+        "scan_angle_pass": false,
+        "scan_angle_status": "not_first_pass",
+        "scan_angle_error": "",
+        "scan_angle_cpu_seconds": 0.0,
+        "scan_angle_wall_seconds": 0.0,
+        "scan_angle_delta_bic": null,
+        "scan_angle_bic_orbit": null,
+        "scan_angle_bic_scan": null,
+        "scan_angle_best_harmonic": null,
+        "scan_angle_formal_chi2": null,
+        "scan_angle_delta_bic_h3": null,
+        "scan_angle_delta_bic_h5": null,
+        "scan_angle_delta_bic_h7": null,
+        "scan_angle_delta_bic_h9": null
+      },
+      "status": "orbital",
+      "design_rank": 5
+    }
+  },
+  {
+    "case": "faint_crowded",
+    "seed": 20261216,
+    "source_metadata": {
+      "model": "dr4-mock-source-integrated-v1",
+      "epoch_error_scale": 1.0,
+      "position": {
+        "ra": 150.0,
+        "dec": 30.0
+      },
+      "magnitude": {
+        "G": 20.55,
+        "bp_rp": 1.0
+      },
+      "astrometry": {
+        "parallax": 2.0,
+        "pmra": 2.0,
+        "pmdec": -1.0
+      },
+      "orbit": {
+        "period_days": 220.0,
+        "ecc": 0.3,
+        "a0_mas": 2.0,
+        "inc": 0.9,
+        "Omega": 0.7,
+        "omega": 1.3,
+        "phi_peri": 1.1
+      },
+      "noise": {
+        "k_scale": 1.0,
+        "k_fallback": true,
+        "formal_error_mas": 2.0892,
+        "ccd_mask": 80,
+        "noise_model_provenance": {
+          "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/dr4_orbit_selection_function_20261202/tables/epoch_error_vs_G.csv": "946acddc17ba8ec7dfc3208d35550918174dcc38a15209e2881d19c1b869a2c2",
+          "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/dr4_orbit_selection_function_20261202/code/reference/epoch_refit_20261117/lookup.py": "d0d4161d69e47537baf91c8741c1aac55cf32d3d4cb168ca1eb35114aea15b69",
+          "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/dr4_orbit_selection_function_20261202/code/reference/epoch_refit_20261117/epoch_scales.fits": "8c6ed7eb3d3c52b4e84604929ded9b68b4d0864c0a82e149a21951a2ae8854a5",
+          "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/dr4_orbit_selection_function_20261202/code/reference/epoch_refit_20261117/dr4_rc3_fig6_u0_bins.csv": "091e35a2967e9eeb681a6518b418cc26ff79f13d2dbeedc707be0685a4ab3639"
+        }
+      },
+      "epochs": {
+        "n_accepted": 27,
+        "n_predicted": 79,
+        "vis_accepted": 21,
+        "vis_predicted": 36,
+        "density_class": ">3e5",
+        "retention_probability": 0.34199,
+        "retention_table_sha256": "7a40731c457b369aed9eb06748c37963f281e78b0d7de43644494b1514271172"
+      },
+      "coverage": {
+        "covered": true,
+        "n_epochs_min": 13,
+        "n_visibility_periods_min": 12
+      }
+    },
+    "result": {
+      "source_id": "faint_crowded",
+      "n_epochs": 27,
+      "visibility_periods": 21,
+      "covered": true,
+      "triage_pass": false,
+      "chi2_5": 22.315490699007583,
+      "chi2nu5": 1.0143404863185266,
+      "triage_threshold": 1.3,
+      "epoch_error_scale": 1.0,
+      "orbit": null,
+      "rule_A": false,
+      "rule_B": false,
+      "selection_status": "not_first_pass",
+      "runner_up": null,
+      "gap": null,
+      "runner_up_period": null,
+      "period_class": null,
+      "first_pass": false,
+      "first_pass_checks": null,
+      "scan_angle": {
+        "scan_angle_tested": false,
+        "scan_angle_flag": false,
+        "scan_angle_pass": false,
+        "scan_angle_status": "not_first_pass",
+        "scan_angle_error": "",
+        "scan_angle_cpu_seconds": 0.0,
+        "scan_angle_wall_seconds": 0.0,
+        "scan_angle_delta_bic": null,
+        "scan_angle_bic_orbit": null,
+        "scan_angle_bic_scan": null,
+        "scan_angle_best_harmonic": null,
+        "scan_angle_formal_chi2": null,
+        "scan_angle_delta_bic_h3": null,
+        "scan_angle_delta_bic_h5": null,
+        "scan_angle_delta_bic_h7": null,
+        "scan_angle_delta_bic_h9": null
+      },
+      "status": "triage_rejected",
+      "design_rank": 5
+    }
+  }
+]

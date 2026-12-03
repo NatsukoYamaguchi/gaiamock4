@@ -1,0 +1,102 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "n": 0,
+      "amplitude": 0,
+      "seed": 0,
+      "status": "no_accepted_epochs",
+      "first_pass": false,
+      "chi2nu5": null
+    },
+    {
+      "n": 0,
+      "amplitude": 0,
+      "seed": 1,
+      "status": "no_accepted_epochs",
+      "first_pass": false,
+      "chi2nu5": null
+    },
+    {
+      "n": 0,
+      "amplitude": 0,
+      "seed": 2,
+      "status": "no_accepted_epochs",
+      "first_pass": false,
+      "chi2nu5": null
+    },
+    {
+      "n": 12,
+      "amplitude": 0,
+      "seed": 0,
+      "status": "insufficient_coverage",
+      "first_pass": false,
+      "chi2nu5": null
+    },
+    {
+      "n": 12,
+      "amplitude": 0,
+      "seed": 1,
+      "status": "insufficient_coverage",
+      "first_pass": false,
+      "chi2nu5": null
+    },
+    {
+      "n": 12,
+      "amplitude": 0,
+      "seed": 2,
+      "status": "insufficient_coverage",
+      "first_pass": false,
+      "chi2nu5": null
+    },
+    {
+      "n": 80,
+      "amplitude": 0,
+      "seed": 0,
+      "status": "orbital",
+      "first_pass": false,
+      "chi2nu5": 1.3364998004038897
+    },
+    {
+      "n": 80,
+      "amplitude": 0,
+      "seed": 1,
+      "status": "triage_rejected",
+      "first_pass": false,
+      "chi2nu5": 0.8377874502918524
+    },
+    {
+      "n": 80,
+      "amplitude": 0,
+      "seed": 2,
+      "status": "triage_rejected",
+      "first_pass": false,
+      "chi2nu5": 1.0453480398619184
+    },
+    {
+      "n": 80,
+      "amplitude": 2,
+      "seed": 0,
+      "status": "orbital",
+      "first_pass": true,
+      "chi2nu5": 91.3118852092426
+    },
+    {
+      "n": 80,
+      "amplitude": 2,
+      "seed": 1,
+      "status": "orbital",
+      "first_pass": true,
+      "chi2nu5": 97.58654988242316
+    },
+    {
+      "n": 80,
+      "amplitude": 2,
+      "seed": 2,
+      "status": "orbital",
+      "first_pass": true,
+      "chi2nu5": 82.85333808516324
+    }
+  ],
+  "reference_triage_sha256": "cf805896bfa92e506088bf165d0344a87ae5ec60b3e5b5bb52f9f0cfe3c63174"
+}

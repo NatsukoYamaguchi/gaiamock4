@@ -1,0 +1,8 @@
+case,status,first_pass,failed_cuts,a0_significance,parallax_significance,reduced_chi2_orbit,period_days,eccentricity
+strong,orbital,True,,51.37503744800802,69.76182722591646,1.4668966645253692,220.09751166929314,0.32364062645714975
+single_star,triage_rejected,False,,,,,,
+weak,triage_rejected,False,,,,,,
+annual,orbital,False,parallax_significance,7.11759277037441,4.1425888606396715,1.0100009588157346,367.26823903169634,0.3102427068800019
+eccentric,orbital,False,a0_significance;away_from_search_boundary,0.17832435492988383,64.75520781831227,0.7772317727692991,129.96595009619352,0.99
+long_period,orbital,False,a0_significance;away_from_search_boundary,0.10448126636949033,57.1144040310821,1.0261993899923894,10000.00000000001,0.6105923017123346
+faint_crowded,triage_rejected,False,,,,,,

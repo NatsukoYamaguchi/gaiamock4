@@ -1,0 +1,253 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "strong",
+      "seed": 20261202,
+      "status": "orbital",
+      "true_period": 220.0,
+      "fit_period": 220.17420058795477,
+      "max_abs_output_difference": 0.0,
+      "chi2": 67.46372391584148,
+      "period_fractional_error": 0.0007918208543398197,
+      "chi2_difference": 0.0
+    },
+    {
+      "case": "strong",
+      "seed": 20261203,
+      "status": "orbital",
+      "true_period": 220.0,
+      "fit_period": 219.90574667753057,
+      "max_abs_output_difference": 0.0,
+      "chi2": 66.9445458161628,
+      "period_fractional_error": -0.0004284241930428978,
+      "chi2_difference": 0.0
+    },
+    {
+      "case": "strong",
+      "seed": 20261204,
+      "status": "orbital",
+      "true_period": 220.0,
+      "fit_period": 220.03028119759907,
+      "max_abs_output_difference": 0.0,
+      "chi2": 70.51372028882241,
+      "period_fractional_error": 0.00013764180726849595,
+      "chi2_difference": 0.0
+    },
+    {
+      "case": "annual",
+      "seed": 20261212,
+      "status": "orbital",
+      "true_period": 365.25,
+      "fit_period": 364.1701691807289,
+      "max_abs_output_difference": 0.0,
+      "chi2": 59.68417314354383,
+      "period_fractional_error": -0.0029564156585107915,
+      "chi2_difference": 0.0
+    },
+    {
+      "case": "annual",
+      "seed": 20261213,
+      "status": "orbital",
+      "true_period": 365.25,
+      "fit_period": 364.90905089248986,
+      "max_abs_output_difference": 0.0,
+      "chi2": 62.03415570459067,
+      "period_fractional_error": -0.00093346778236858,
+      "chi2_difference": 0.0
+    },
+    {
+      "case": "annual",
+      "seed": 20261214,
+      "status": "orbital",
+      "true_period": 365.25,
+      "fit_period": 365.72239614704375,
+      "max_abs_output_difference": 0.0,
+      "chi2": 55.82213919897052,
+      "period_fractional_error": 0.0012933501630219002,
+      "chi2_difference": 0.0
+    },
+    {
+      "case": "long",
+      "seed": 20261222,
+      "status": "orbital",
+      "true_period": 2800.0,
+      "fit_period": 4922.578040822889,
+      "max_abs_output_difference": 0.0,
+      "chi2": 56.000504826159144,
+      "period_fractional_error": 0.7580635860081748,
+      "chi2_difference": 0.0
+    },
+    {
+      "case": "long",
+      "seed": 20261223,
+      "status": "orbital",
+      "true_period": 2800.0,
+      "fit_period": 5088.642943572001,
+      "max_abs_output_difference": 0.0,
+      "chi2": 54.3373534447587,
+      "period_fractional_error": 0.8173724798471433,
+      "chi2_difference": 0.0
+    },
+    {
+      "case": "long",
+      "seed": 20261224,
+      "status": "orbital",
+      "true_period": 2800.0,
+      "fit_period": 10000.00000000001,
+      "max_abs_output_difference": 0.0,
+      "chi2": 64.71160030630077,
+      "period_fractional_error": 2.5714285714285747,
+      "chi2_difference": 0.0
+    },
+    {
+      "case": "weak",
+      "seed": 20261232,
+      "status": "orbital",
+      "true_period": 430.0,
+      "fit_period": 23.76878166729591,
+      "max_abs_output_difference": 0.0,
+      "chi2": 56.19446136392186,
+      "period_fractional_error": -0.9447237635644281,
+      "chi2_difference": 0.0
+    },
+    {
+      "case": "weak",
+      "seed": 20261233,
+      "status": "orbital",
+      "true_period": 430.0,
+      "fit_period": 27.93413642039594,
+      "max_abs_output_difference": 0.0,
+      "chi2": 50.30900933505421,
+      "period_fractional_error": -0.9350368920455908,
+      "chi2_difference": 0.0
+    },
+    {
+      "case": "weak",
+      "seed": 20261234,
+      "status": "orbital",
+      "true_period": 430.0,
+      "fit_period": 12.605798403503071,
+      "max_abs_output_difference": 0.0,
+      "chi2": 71.99698372882355,
+      "period_fractional_error": -0.9706841897592952,
+      "chi2_difference": 0.0
+    },
+    {
+      "case": "eccentric",
+      "seed": 20261242,
+      "status": "orbital",
+      "true_period": 130.0,
+      "fit_period": 130.05545622666727,
+      "max_abs_output_difference": 0.0,
+      "chi2": 70.89804599330759,
+      "period_fractional_error": 0.00042658635897896424,
+      "chi2_difference": 0.0
+    },
+    {
+      "case": "eccentric",
+      "seed": 20261243,
+      "status": "orbital",
+      "true_period": 130.0,
+      "fit_period": 130.1497642882965,
+      "max_abs_output_difference": 0.0,
+      "chi2": 72.41466550459063,
+      "period_fractional_error": 0.0011520329868961454,
+      "chi2_difference": 0.0
+    },
+    {
+      "case": "eccentric",
+      "seed": 20261244,
+      "status": "orbital",
+      "true_period": 130.0,
+      "fit_period": 130.05169118101782,
+      "max_abs_output_difference": 0.0,
+      "chi2": 82.02970904085701,
+      "period_fractional_error": 0.0003976244693677522,
+      "chi2_difference": 0.0
+    },
+    {
+      "case": "coverage",
+      "seed": 20261252,
+      "status": "insufficient_coverage",
+      "true_period": 220.0,
+      "fit_period": 0.0,
+      "max_abs_output_difference": 0.0
+    },
+    {
+      "case": "coverage",
+      "seed": 20261253,
+      "status": "insufficient_coverage",
+      "true_period": 220.0,
+      "fit_period": 0.0,
+      "max_abs_output_difference": 0.0
+    },
+    {
+      "case": "coverage",
+      "seed": 20261254,
+      "status": "insufficient_coverage",
+      "true_period": 220.0,
+      "fit_period": 0.0,
+      "max_abs_output_difference": 0.0
+    }
+  ],
+  "options": {
+    "binned": true,
+    "nss_statistics": "ccd",
+    "ruwe_min": 0.0,
+    "skip_acceleration": true,
+    "reject_outlier": false,
+    "optimizer": "periodogram_multistart_v2",
+    "verbose": false,
+    "show_residuals": false
+  },
+  "numpy": "2.0.0",
+  "scipy": "1.14.1",
+  "python": "3.12.7 | packaged by conda-forge | (main, Oct  4 2024, 16:05:46) [GCC 13.3.0]",
+  "module": "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/gaiamock4/src/gaiamock/__init__.py",
+  "commit": "be0b9a04d7aedacc7a472c9e5a689310cc118e79",
+  "compiler": "gcc.exec (GCC) 13.1.0",
+  "gsl": "2.6",
+  "build_commands": [
+    [
+      "gcc",
+      "-O3",
+      "-march=x86-64-v3",
+      "-shared",
+      "-fPIC",
+      "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/gaiamock4/src/gaiamock/kepler_solve_astrometry.c",
+      "-o",
+      "/tmp/gaiamock4-validation-9uzhp48c/local.so",
+      "-lgsl",
+      "-lgslcblas",
+      "-lm"
+    ],
+    [
+      "gcc",
+      "-O3",
+      "-march=x86-64-v3",
+      "-shared",
+      "-fPIC",
+      "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/dr4_orbit_selection_function_20261202/code/reference/gaiamock_optimizer_improvement_20261115/gaiamock_pr/src/gaiamock/kepler_solve_astrometry.c",
+      "-o",
+      "/tmp/gaiamock4-validation-9uzhp48c/reference.so",
+      "-lgsl",
+      "-lgslcblas",
+      "-lm"
+    ]
+  ],
+  "source_sha256": {
+    "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/gaiamock4/src/gaiamock/kepler_solve_astrometry.c": "da3a02fd79d7f54a6ee0968b654420fb9768e5601a237af8bc6945977a91c39c",
+    "/resnick/groups/elbadry_lab/nyamaguc/GaiaMockCatalog/dr4_orbit_selection_function_20261202/code/reference/gaiamock_optimizer_improvement_20261115/gaiamock_pr/src/gaiamock/kepler_solve_astrometry.c": "11c77f623fa805126e8808785fd7403c30265165e54481db34ff300269cbf366"
+  },
+  "wrapper_sha256": "093bd237a13ffeb3d77f9c7f4d7083832b365c5e21ccd3ff6ac596c5f5f34c1e",
+  "library_sha256": {
+    "/tmp/gaiamock4-validation-9uzhp48c/local.so": "ded3f44754cd86339bb0bb58b4cf9e5b0e4eb0bca84db24d8c603197430f4b3a",
+    "/tmp/gaiamock4-validation-9uzhp48c/reference.so": "8a056c42fc17cc4590feb31dbfe15973063c50b59b98a65f69e34a69054ffe4c"
+  },
+  "tolerances": {
+    "rtol": 1e-07,
+    "atol": 1e-08
+  },
+  "limitation": "Shared Python fitter; separately compiled bundled production C and unchanged reference wrapper. Synthetic sampling, not Gaia completeness."
+}

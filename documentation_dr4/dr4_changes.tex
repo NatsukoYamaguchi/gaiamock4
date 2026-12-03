@@ -1,0 +1,546 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\title{Adapting gaiamock to the DR4 Orbit Pipeline}
+\author{Project development record}
+\date{Last updated: 2026-12-02}
+\begin{document}
+\maketitle
+
+\section{Scope and working procedure}
+The immediate goal is to simulate and fit astrometric binary orbits consistently
+with the supplied DR4 production pipeline. Black-hole sample selection is a
+later task: additional cuts and flags can be applied to the simulated orbital
+results. Changes to the injection population and hierarchical Bayesian model
+are outside the present implementation scope.
+
+Development proceeds in small, independently checked steps. Each completed
+step below should record the motivation, files and behavior changed, validation
+performed and its outcome, and remaining limitations. Proposed work is explicitly
+separated from completed work. Failed fits and intermediate outputs should
+remain distinguishable from subsequent sample-selection failures.
+
+\section{Reference implementation}
+The local reference bundle is
+\path{../dr4_orbit_selection_function_20261202} relative to the repository root.
+Its production provenance identifier is \texttt{3a6c38eb1d9f86eb}.
+The bundle specifies upstream gaiamock commit
+\texttt{be0b9a04d7aedacc7a472c9e5a689310cc118e79}
+(merge of the analytic-LM-Jacobian work), with a separate runner-up-search
+patch. The patch is not yet applied here.
+
+The previous injection backend, \path{../gaiamock-dev}, is at commit\\
+\texttt{c7d2ec85ce4988387d14f4bc5613db8292c26dbe}.
+The existing injection generator still uses its DR3 configuration and selection
+behavior; creating this fork does not switch that backend.
+
+\section{Completed steps}
+\subsection{2026-12-02: Isolated repository baseline}
+\paragraph{Motivation.}
+Provide a separate development repository based on the version used by the
+DR4 production orbit pipeline.
+\paragraph{Changes.}
+Created the fork
+\url{https://github.com/NatsukoYamaguchi/gaiamock4}
+and a separate local checkout. Created and pushed branch \texttt{dr4} at
+\texttt{be0b9a0}. The \texttt{origin} remote points to the personal fork;
+\texttt{upstream} points to the original repository for fetching, with its
+push URL disabled locally. No simulation source was changed.
+\paragraph{Validation.}
+Verified the full checkout commit, a clean working tree before adding this
+document, and successful publication and tracking of \texttt{origin/dr4}.
+\paragraph{Limitations.}
+No numerical validation or simulation has been run. The runner-up patch is
+not applied. Existing gaiamock checkouts and the injection backend are unchanged.
+
+\subsection{2026-12-02: Development documentation}
+\paragraph{Changes.}
+Added \path{documentation_dr4/dr4_changes.tex} as the maintained record of
+completed changes, validation, and planned work. Compilation products are
+excluded from version control by a directory-local ignore file.
+\paragraph{Validation.}
+Successfully compiled with \texttt{pdflatex}. Numerical validation is
+not applicable to this documentation-only step.
+
+\subsection{2026-12-02: Orbit-fit validation harness}
+\paragraph{Changes.}
+Added \path{validation_dr4/validate_fitter.py} and its machine-readable
+\path{validation_dr4/results.json}. The harness explicitly imports this fork,
+loads the unchanged reference \path{orbit_model.fit_one} wrapper by path,
+and compiles two independent shared libraries in a temporary directory:
+the fork's C source and the bundled production C source (which includes the
+runner-up extension). The extension is not applied to the fork. No installed
+Python package or existing injection backend is replaced. An initial local
+build also produced the ignored shared library beside the fork's source.
+
+The synthetic signal uses an independent Newton solution of Kepler's equation
+and explicit sky projection. Epochs span 5.4 years with random times and scan
+angles and an idealized annual parallax factor. Formal errors span
+0.08--0.12 mas, with a scale of 1.17 applied to both noise and fitting errors.
+This deliberately tests identical inputs, not the DR4 scanning law.
+
+\paragraph{Validation and results.}
+All 18 cases passed: three fixed-seed realizations each of a strong 220-day
+orbit, a near-annual orbit, a 2800-day orbit, a weak 430-day signal, an
+eccentric ($e=0.85$) 130-day orbit, and insufficient coverage (12 epochs).
+The 15 fitted cases used 80 epochs. All 23 cascade outputs matched exactly,
+including reported uncertainties; reconstructed parameters and orbital
+$\chi^2$ agreed within the specified tolerances
+($\mathrm{rtol}=10^{-7}$, $\mathrm{atol}=10^{-8}$).
+Orbital $\chi^2$ differences were zero. The squared residual norm was also
+checked against $\chi^2$. Fit-status agreement and the three zero-return
+insufficient-coverage outcomes were checked explicitly.
+
+Strong, annual, and eccentric cases recovered the period to within 0.3 percent.
+Weak cases selected unrelated periods; the long-period fits overestimated the
+period by approximately 76, 82, and 257 percent, with the last reaching
+10000 days. These outcomes agree between implementations; agreement is not
+evidence that a weak or incomplete orbit is well constrained.
+
+The report records seeds, per-case outcomes, source and library hashes,
+module path, Git commit, build commands, and software versions. This run used
+GCC 13.1.0, GSL 2.6, NumPy 2.0.0, SciPy 1.14.1, and
+\texttt{-O3 -march=x86-64-v3}.
+\paragraph{Limitations.}
+Both paths share the fork's Python fitter; the independent parts are the
+compiled C libraries and reference wrapper diagnostics. This is not a test
+against an archived production executable or a statistical uncertainty-coverage
+study. No triage, catalog selection, runner-up outputs, or BH cuts are tested.
+The reference wrapper computes its scan diagnostic, but no scan-based selection
+is applied or asserted. Realistic epoch sampling and noise calibration remain
+future work.
+
+\subsection{2026-12-02: DR4 epochs and empirical transit retention}
+\paragraph{Changes.}
+Added \path{src/gaiamock/dr4_epochs.py}, with an explicit opt-in API:
+\path{DR4Retention}, \path{sample_dr4_epochs}, and
+\path{retain_dr4_transits}. It reads the existing binned GOST scanning-law
+files, enforces $2456891.5 < {\rm JD} < 2458868.5$, and returns accepted times,
+scan angles, parallax factors, and indices into the original predicted table.
+Times are sorted and converted to years relative to JD 2457936.875 (J2017.5).
+Visibility periods are recomputed after thinning using gaps strictly greater
+than four days. Coverage means at least 13 accepted epochs and 12 visibility
+periods. No catalog rule or BH selection is applied.
+
+The caller supplies the local acceptance CSV explicitly. The sampler linearly
+interpolates \path{ratio_accepted_over_gost_mean} at bin centers
+($G_{\rm lo}+0.05$), retaining bins with at least 50 sources, as in the reference
+example. Each predicted transit is independently retained with that probability.
+The old 90-percent retention is not applied. Density class is required;
+\texttt{all} is available only by explicit choice. The returned metadata records
+the table path and SHA-256 hash, threshold, probability, counts, and coverage.
+A caller-owned NumPy Generator controls randomness.
+
+The new API generates geometry only: it does not draw astrometric noise or
+generate an orbital signal. Existing predictors and the injection generator
+have not been rewired. Their behavior remains unchanged until the new geometry
+and noise stages are integrated explicitly.
+
+\paragraph{Support policy.}
+Unlike the example's endpoint clamping, the API raises for magnitudes outside
+the supported range for the chosen density class. There is no silent density
+fallback. Interpolation can bridge missing interior bins. With the default
+minimum count, the sparsest class has support only from $G=13.15$ onward.
+Bright-bin support and any proposed pooling of density classes require a
+separate decision before production use.
+
+\paragraph{Validation.}
+Added five tests in \path{tests/test_dr4_epochs.py}: release-window boundaries,
+reference time and column alignment, seeded reproducibility and no extra
+thinning, visibility-period and coverage boundaries (including empty output),
+calibration support and sparse-bin handling, and the public GOST entry point.
+All five passed. The existing suite plus these tests reported 53 passes and
+two skips; the focused tests were rerun after fixing scientific-notation
+source counts in the CSV parser and passed again.
+
+Added \path{validation_dr4/validate_epochs.py}. On 128 fixed-seed uniformly
+distributed sky positions with real GOST schedules and 16 retention realizations
+per position, it compares 36 supported magnitude--density cells (73728 mock
+source realizations). Six requested bright cells were explicitly unsupported.
+All mean-retention checks were within five binomial standard errors of the
+input probability; the largest absolute standardized difference was 3.66.
+These checks verify thinning, not agreement with the real source population.
+
+\paragraph{Empirical comparison and limitations.}
+Results, input provenance, and a comparison plot are saved in
+\path{validation_dr4/epoch_results/}. Counts, visibility periods, coverage,
+and retained-fraction percentiles are compared with the supplied table.
+The uniform-sky sample has median 93 predicted transits, whereas representative
+table cells have 74--77. Accordingly the samples are not interchangeable.
+For example, at $G=19.55$ in the densest class, mean retention is 0.53336,
+the simulation has median 50 accepted epochs versus 40 in the table, and
+coverage is 1.000 versus 0.79835. At $G=20.55$, coverage is 0.9907 versus
+0.62184. We have \emph{not} demonstrated that independent thinning reproduces
+the observed coverage distribution.
+
+The same sky schedules are used for every density class to isolate the
+probability effect; no density map is inferred from these summary tables.
+Differences can reflect the unmatched sky/source distribution, source-to-source
+acceptance variation, and correlated epoch loss absent from independent
+thinning. Source-matched sampling or richer empirical loss distributions are
+needed to distinguish them. No ad hoc extra coverage factor has been applied.
+
+\paragraph{Usage.}
+Set \texttt{GAIAMOCK\_DATA\_DIR} to the existing \texttt{gaiamock-main}
+directory. With this fork on the Python path:
+\begin{verbatim}
+from gaiamock.dr4_epochs import DR4Retention, sample_dr4_epochs
+import numpy as np
+retention = DR4Retention("/path/to/acceptance_coverage_vs_G.csv")
+epochs = sample_dr4_epochs(
+    150., 20., 17., density_class="3e3-1e4",
+    retention=retention, rng=np.random.default_rng(42))
+# epochs.t_ast_yr, epochs.psi, epochs.plx_factor, epochs.metadata
+\end{verbatim}
+Reproduce the diagnostics from the repository root with
+\begin{verbatim}
+python validation_dr4/validate_epochs.py
+\end{verbatim}
+The script accepts table, sample-size, and output-directory overrides and
+defaults to the sibling reference bundle and existing scanning-law directory.
+
+\subsection{2026-12-02: Calibration-position validation and coverage warning}
+\paragraph{Method and checks.}
+Added \path{validation_dr4/validate_matched_epochs.py}. It samples up to 2048
+sources without replacement per magnitude--density bin across the same 49
+calibration sectors: 56606 sources in 36 bins, with 16 independent retention
+realizations each (905696 realizations; seed 20261204). Positions are the
+source-ID level-12 HEALPix centers used by the calibration, rather than exact
+subpixel catalog coordinates. Every sampled source's GOST transit count was
+verified against its calibration record. Population counts in each bin agree
+with the table at its published five-significant-digit precision.
+The retention probabilities and coverage thresholds are unchanged.
+
+\paragraph{Results.}
+Outputs are in \path{validation_dr4/matched_epoch_results/}: the comparison
+PDF and CSV, sampled source IDs and positions, and provenance. In the PDF,
+solid lines show matched positions, dotted lines the original uniform-sky
+simulation, and dashed lines the calibration table.
+At $G=15.55$ and density $3000$--$10000$ sources per square degree, matching
+positions reduces the median accepted count from 75 to 61, matching the table.
+For $G=20.55$ in the densest class:
+\begin{center}
+\begin{tabular}{lrrr}
+Quantity & Uniform sky & Matched positions & Table \\
+\hline
+Median predicted transits & 93 & 74 & 74 \\
+Median accepted epochs & 32 & 24 & 24 \\
+Median visibility periods & 23 & 18 & 16 \\
+Coverage fraction & 0.9907 & 0.9635 & 0.6218 \\
+\end{tabular}
+\end{center}
+The actual sampled sources have coverage 0.6182, consistent with the full
+bin's 0.6218. Thus the remaining large coverage excess is not explained by
+using uniform sky positions. Matching positions substantially resolves the
+median epoch-count offset, but does not validate coverage.
+
+\paragraph{Warning: possible limitation of the reference forward model.}
+The example in \path{../dr4_orbit_selection_function_20261202} also uses
+independent thinning with the mean accepted/predicted fraction. The discrepancy
+may therefore be an inherent limitation of that approximation inherited from
+the reference package, rather than a gaiamock4 implementation error.
+Agreement with the mean retention fraction does not establish agreement with
+the low-acceptance tail or the fraction passing coverage cuts. Source-to-source
+acceptance variation and time-correlated losses are candidate explanations;
+this experiment does not separate their contributions. It is not evidence that
+the empirical tables or production orbit-fitting pipeline are incorrect.
+
+Do not treat the current sampler as a validated DR4 completeness model.
+Further validation should reproduce the distribution of accepted counts and
+visibility periods at matched positions, especially its poorly observed tail,
+using richer empirical retention models or real epoch schedules. No additional
+coverage correction has been introduced.
+
+\paragraph{Reproduction.}
+From the repository root, run
+\begin{verbatim}
+python validation_dr4/validate_matched_epochs.py
+\end{verbatim}
+The script requires the scientific Python dependencies, the sibling reference
+bundle, existing GOST files, and the cluster's per-sector calibration records
+at \path{/resnick/groups/elbadry_lab/dr4_epoch_astrometry/selection_function/per_sector}.
+
+\subsection{2026-12-03: Integrated generator and comparison with the reference example}
+\paragraph{Changes.}
+Added \path{src/gaiamock/dr4_mock_sources.py}: \path{DR4MockSourceGenerator}
+combines \path{dr4_epochs} thinning, \path{dr4_noise} errors and $k$, and the
+12-parameter signal into one \path{generate} call, mirroring
+\path{mock_epochs} of the reference \path{example_mock_source.py}. Uncovered
+sources are returned with \texttt{metadata['coverage']['covered']=False} rather
+than raising, so coverage failures stay distinguishable from errors. Unit tests
+are in \path{tests/test_dr4_mock_sources.py}. An earlier version overwrote the
+magnitude with a Thiele--Innes constant before drawing noise; this was found
+and fixed before any comparison was run.
+
+\paragraph{Comparison.}
+\path{validation_dr4/compare_example_scripts.py} runs the reference example's
+code and the new generator on the same 60 sources (the example's illustrative
+population, $G=12$--$19$, density class $3000$--$10000$), with 100 independent
+realizations each for epochs and the triage statistic, and 20 per source (1200
+per pipeline) through the orbit fit and first-pass cuts. The reference code is
+copied to a temporary directory, where only the install-path assert in
+\path{fitlib.py} is patched and the runner-up library is built; the bundle is
+untouched. Both pipelines use this fork's \path{gaiamock} (same commit as the
+reference). Outputs are in \path{validation_dr4/example_comparison/}.
+\begin{itemize}
+\item Per-source $\sigma_{\rm formal}$, $k$ and retention probability agree
+exactly (maximum absolute difference 0). No source has table rows outside the
+DR4 window, so the window enforcement of the new code has no effect here.
+\item Mean accepted epochs: 76.44 (new) versus 76.43 (reference); per-source
+differences have pull standard deviation 0.91 (maximum $|{\rm pull}|=2.5$ over
+60 sources). Triage pass fraction among covered realizations: 0.891 versus 0.890.
+\item Noise after subtracting the reference-model signal, in units of
+$k\sigma_{\rm formal}$: mean $0.000$ and standard deviation $1.014$ (new),
+$0.007$ and $0.996$ (reference), $n\approx4600$ each. This checks that the new
+generator injects the same signal and noise scale; it is partly self-consistent
+by construction.
+\item Downstream (1200 fits each): orbital-fit rate 0.887 versus 0.888,
+first-pass cuts 0.682 versus 0.693, period within 5\% 0.743 versus 0.744; all
+two-proportion $|z|<0.6$.
+\end{itemize}
+
+\paragraph{Limitations.}
+Per-realization values cannot match because the pipelines consume random
+numbers differently; only distributions are compared. The population is
+$G=12$--$19$, where every realization is covered, so this does \emph{not}
+test the faint-end coverage discrepancy documented above. Both pipelines share
+the fork's \path{gaiamock}, the reference lookup, and the same retention
+table, so agreement checks the new wiring, not those components. A single
+density class was used.
+
+\paragraph{Reproduction.}
+\begin{verbatim}
+GAIAMOCK_DATA_DIR=/path/to/gaiamock-main \
+python validation_dr4/compare_example_scripts.py \
+    --n-sources 60 --reps 100 --fit-reps 20
+\end{verbatim}
+
+\section{Orbit-fit validation design and reproduction}
+Before changing epoch sampling or uncertainties, the validation harness
+supplies identical epoch arrays to the fork and the
+reference orbit fitter. It records the imported module, compiled library and
+configuration so that an accidental import from the existing backend is caught.
+
+Use the production settings:
+\begin{itemize}
+\item binned data and CCD-style uncertainty statistics;
+\item \texttt{ruwe\_min=0};
+\item \texttt{skip\_acceleration=True};
+\item \texttt{reject\_outlier=False};
+\item \texttt{optimizer='periodogram\_multistart\_v2'}.
+\end{itemize}
+Compare fitted parameters,
+orbital $\chi^2$, reported uncertainties, and fit status. Include well-measured
+orbits, near-annual periods, long periods, and weak signals; define numerical
+tolerances and investigate discrepancies before proceeding.
+
+This step establishes fitter agreement on identical data, not the realism of
+the simulated observations or completeness of the eventual BH sample. The
+runner-up patch can be introduced as a separate step when alternative-period
+outputs are needed, checking that it preserves the best fit.
+
+From the repository root, run
+\begin{verbatim}
+python validation_dr4/validate_fitter.py
+\end{verbatim}
+using a Python environment with the gaiamock scientific dependencies, and GCC
+and GSL on the system. This run used the existing \texttt{gaiamock-dev} conda
+environment's Python executable without modifying that environment. The script
+forces imports from this fork. The default reference bundle is the sibling
+directory; use \texttt{--reference} to override its \texttt{code/reference}
+location. A failed assertion exits nonzero; a new JSON report is written only
+after all checks succeed. A previous report is not removed on failure.
+
+\subsection{2026-12-02: DR4 epoch uncertainties and noise calibration}
+\paragraph{Motivation and design.}
+Production orbits are fitted to observed residuals with scaled uncertainty
+$\sigma_{\rm obs}(i) = k(G, \mathrm{BP-RP}) \cdot \sigma_{\rm formal}(G)$.
+To validate completeness with realistic noise, mock data must use the same
+scale factor $k$ exactly once: once in noise generation, once in fitting.
+The formal errors $\sigma_{\rm formal}(G)$ are median values by magnitude,
+interpolated from a production table. The scale factors are looked up via
+the reference package's calibrated 2D interpolator, with $k=1$ where unsupported.
+
+\paragraph{Implementation.}
+Added \path{src/gaiamock/dr4_noise.py} with \path{DR4NoiseModel}, which loads
+the reference bundle's \path{tables/epoch_error_vs_G.csv} and employs
+\path{code/reference/epoch_refit_20261117/lookup.py} directly (unchanged). The
+\texttt{parameters(G, bp\_rp)} method returns the formal error, scale factor,
+and a fallback flag. The \texttt{draw(G, bp\_rp, n\_epochs, rng)} method
+returns noise samples and metadata with the exact $k$ used. A convenience
+\texttt{add\_to\_signal(signal, G, bp\_rp, rng)} applies noise to a known
+astrometric residual.
+
+The model is opt-in: callers must pass the reference bundle path explicitly
+at initialization. The CCD mask is fixed to the production value \texttt{0x50}.
+No additional coverage correction or completeness factor is applied.
+
+\paragraph{Validation and tests.}
+Added basic unit tests in \path{tests/test_dr4_noise.py}: contract validation
+(reproducibility, $k$ application, boundary cases). Added
+\path{validation_dr4/validate_noise.py}, which injects orbital signals
+into DR4 noise drawn with the calibrated $k$, fits them with the reference
+fitter, and compares the fitted $\chi^2$ with $\chi^2(n_{\rm epochs}-5)$.
+Four cases were run with two realizations each (eight fits; K-S $p=0.23$).
+\emph{This is not a noise-only test:} the fits include signal and up to twelve
+free parameters, weak cases fit spurious periods, and eight points have little
+power. It does not establish the $\chi^2$ calibration. A noise-only
+$\chi^2$ test and a recovery study with enough realizations remain outstanding.
+
+\paragraph{Limitations.}
+The formal-error table spans $G\approx5.5$--$20.9$; the generator raises
+outside that range, whereas the reference example clamps. Where the $k$ lookup
+has no support, $k=1$, as in production. Integration with epoch sampling is
+described in the next subsection.
+
+\paragraph{Reproduction.}
+From the repository root, run
+\begin{verbatim}
+cd gaiamock4
+python validation_dr4/validate_noise.py
+\end{verbatim}
+This requires the gaiamock-dev environment, the sibling reference bundle,
+and the gaiamock4 fork on the Python path. By default it uses 16 realizations
+per test case; pass \texttt{--n-realizations N} to override. The output JSON
+is written to \path{validation_dr4/noise_results.json}.
+
+\subsection{2026-12-02: Implementation and diagnostic review}
+Fixed the integrated source's fitter interface to return a reusable tuple and
+supply the documented top-level \texttt{epoch\_error\_scale} metadata.
+Production wrappers receive formal errors plus this scale; direct cascade
+calls must receive scaled errors. Invalid orbital parameters are now rejected
+before invoking the C model. Signal-noise addition rejects nonfinite or
+multidimensional input.
+
+The earlier orbital-residual comparison with 75 degrees of freedom was invalid
+for a twelve-parameter orbit fit. The updated diagnostic instead projects the
+noise alone onto the five-column linear astrometric design matrix and tests
+its residual sum of squares against $\chi^2(80-5)$. The invalid zero-period
+model call has been removed. Across 64 realizations the mean reduced statistic
+is 1.0129, with KS $p=0.3661$. Orbital recovery is shown separately, including
+weak and eccentric cases; no claim of one-sigma recovery is made.
+The canonical updated report is \path{validation_dr4/noise_results/results.json};
+the older \path{noise_results.json} reports are superseded.
+Figures use the earlier validation style: standard Matplotlib colors, regular
+labels, light grids, and constrained layout. Retention completeness and
+statistical orbital uncertainty coverage remain unvalidated.
+
+\subsection{2026-12-02: Callable coverage, triage, and orbit pipeline}
+Added \path{src/gaiamock/dr4_pipeline.py}. The public
+\texttt{run\_dr4\_pipeline(arrays, epoch\_error\_scale)} accepts sorted
+finite epoch arrays and formal errors. It applies the scale once, requires
+at least 13 epochs and 12 visibility periods, and fits the five-column linear
+astrometric model. Reduced $\chi^2_5>1.30$ is required to run the orbit fitter.
+The production fitter options are fixed: binned data, zero RUWE gate, no
+acceleration or outlier rejection, and the periodogram multistart v2 optimizer.
+
+\texttt{fit\_dr4\_mock(source)} accepts the integrated mock generator's output.
+For example, after generating a source with the existing generator:
+\begin{verbatim}
+from gaiamock.dr4_pipeline import fit_dr4_mock
+result = fit_dr4_mock(source, source_id=123)
+print(result['status'], result['chi2nu5'])
+if result['orbit'] is not None:
+    print(result['orbit']['period_days'])
+\end{verbatim}
+Results distinguish no epochs, insufficient coverage, triage rejection,
+fit failure, orbital solution, and invalid orbital uncertainties. Invalid
+inputs raise rather than being labeled astrophysical rejections. Orbit outputs
+include the original 23-element fitter result, reconstructed parameters,
+orbital chi-square, and uncertainty validity. Rank of the five-parameter
+design is recorded; the production $n-5$ denominator is preserved.
+
+Validation: 68 tests passed with one skip. Twelve fixed-seed comparisons in
+\path{validation_dr4/validate_pipeline.py} matched the unchanged reference
+triage function and, for passing cases, reference orbit results. Empty,
+under-covered, noise-only, and strong-orbit cases were included. Results are
+saved in \path{validation_dr4/pipeline_results.json}. Gate tests confirm
+rejected sources never call the fitter and doubling the error scale divides
+chi-square by four.
+
+At this stage no first-pass catalog cuts, scan-angle selection, runner-up selection,
+long-period flags, parallax-bias correction, or BH cuts are applied here.
+Those stages remain separate work. Agreement with the reference does not
+resolve the previously documented epoch-retention completeness limitation.
+
+\subsection{2026-12-02: Production first-pass selection}
+The callable pipeline now reports \texttt{first\_pass} separately from fit
+status, with per-cut booleans in \texttt{first\_pass\_checks}. Skipped or failed
+fits have false acceptance and no evaluated checks; rejected orbital fits
+retain their parameters. The cuts match the reference
+\path{random_1e4_20261130/run_pipeline.py} stage 2:
+$a_0/\sigma_{a_0}>5$, fitted (uncorrected) parallax significance $>5$,
+orbital reduced $\chi^2<1.5$, valid uncertainties, and no search boundary.
+Boundary solutions have $P\le10.001$ days, $P\ge9999$ days, or
+$e\ge0.9899$. Uncertainty validity additionally requires consistency between
+the reconstructed Campbell semimajor axis and the fitter output, as in the
+reference. No injection prefilters were introduced.
+
+Validation: all 12 pipeline unit tests passed, including strict thresholds,
+invalid uncertainties, negative parallax, and boundary rejection. All 12
+fixed-seed reference comparisons passed with first-pass and search-boundary
+agreement added to the existing orbit checks. Scan-angle models, alternative
+periods, rules A/B, long-period diagnostics, and BH selection remain pending.
+
+\subsection{2026-12-02: Scan-angle model comparison}
+Added \path{src/gaiamock/dr4_scan_angle.py}, copied unchanged from the bundled
+reference \path{epoch_refit_20261117/scan_angle_screen.py} (version
+\texttt{linear-scan-bic-nojitter-20261201-v2}). The pipeline evaluates it only
+for first-pass solutions, storing diagnostics under \texttt{scan\_angle}.
+Other sources have status \texttt{not\_first\_pass}. Failures retain the orbit
+and report the scan error separately.
+
+The comparison profiles nine linear orbit coefficients at the existing period,
+eccentricity and phase, counting all twelve parameters in BIC. Competing models
+add odd scan harmonics through 3, 5, 7 and 9 to five-parameter astrometry.
+There is no jitter, acceleration or nonlinear orbit refit. Negative minimum
+scan-minus-orbit BIC flags a scan-preferred solution; this diagnostic does not
+replace subsequent rules A/B. Errors are the same once-scaled orbit errors.
+
+Validation: 15 unit tests passed, and 12 fixed-seed reference comparisons
+passed, including scan diagnostics for first-pass solutions. Numerical tests
+cover BIC normalization, error scaling, rank deficiency and short/nonfinite
+inputs. Runner-up searches and rules A/B remain pending.
+
+\subsection{2026-12-02: Runner-up period search and rules A/B}
+Ported the bundled reference runner-up C patch and unchanged selection rules.
+The C search retains local-optimization endpoints, tries at most four eligible
+alternative endpoints with final polishing, and requires
+$|\ln(P_2/P_{\rm best})|>0.05$. The ordinary best-fit search is unchanged.
+The Python interface validates arrays before entering C and uses the same
+10--10000 day and 0--0.99 eccentricity bounds, scaled errors, and no clipping.
+No discovered alternative is represented by NaN parameters and infinite chi-square.
+This is a finite multistart search, not an exhaustive uniqueness proof.
+
+Only first-pass sources run the search. Outputs retain the adopted orbit,
+both search solutions, the reference gap, period class, and rules A/B.
+If the new best period is near the adopted one, the gap uses the alternative
+chi-square minus the better of the two best-fit chi-squares; otherwise the new
+best is the alternative and its chi-square minus the adopted value is used.
+Failures have explicit selection status and false rule flags.
+
+For $P\le1000$ days, rule A requires $\Delta BIC\ge10$ and
+$\Delta BIC+\mathrm{gap}\ge90$; rule B raises the first threshold to 30.
+For longer periods only the harmonic-3 BIC comparison is used, with thresholds
+10 and 30 respectively. Both rules additionally require gap $\ge5$ for a
+distinct alternative: separation at least $3\sigma_P$, and for $P>1000$ days,
+an alternative shorter than $P/2$. Long-period posterior sampling and BH
+selection are still pending. These rules are not a completeness calibration.
+
+\section{Subsequent stages, not yet implemented}
+\begin{enumerate}
+\item Refine the implemented independent-retention approximation using
+richer loss distributions following the completed source-matched test, and resolve sparse bright
+calibration support before using it for production completeness estimates.
+\item Adopt formal epoch errors and the production scale $k(G, BP-RP)$,
+adding noise with standard deviation $k\sigma_{\rm formal}$ and applying the
+scale once in fitting. Check noise-only $\chi^2$ distributions and orbital
+parameter recovery.
+\item Extend the implemented coverage--triage--orbit pipeline with production
+subsequent quality diagnostics (first-pass cuts are now implemented). Audit old injection prefilters before reuse.
+\item Treat catalog-quality flags and BH-specific selection as subsequent,
+explicitly tracked work. Do not conflate their implementation with validation
+of the simulated and fitted orbits.
+\end{enumerate}
+\end{document}

@@ -1,0 +1,85 @@
+loaded region_7001323_sector_001
+loaded region_700201_sector_001
+loaded region_700203_sector_001
+loaded region_700210_sector_001
+loaded region_7002223_sector_002
+loaded region_7002230_sector_001
+loaded region_700233_sector_004
+loaded region_731011_sector_001
+loaded region_731111_sector_001
+loaded region_A12003_sector_003
+loaded region_0111_sector_006
+loaded region_7001320_sector_003
+loaded region_731001_sector_002
+loaded region_731013_sector_001
+loaded region_731013_sector_004
+loaded region_73131_sector_001
+loaded region_A12021_sector_004
+loaded region_A12103_sector_002
+loaded region_A13012_sector_002
+loaded region_A13013_sector_003
+loaded region_0100_sector_002
+loaded region_0113_sector_006
+loaded region_701031_sector_001
+loaded region_73103_sector_008
+loaded region_A1221_sector_002
+loaded region_A1221_sector_004
+loaded region_A1221_sector_005
+loaded region_A1222_sector_003
+loaded region_A1222_sector_005
+loaded region_A1232_sector_001
+loaded region_0011_sector_002
+loaded region_0012_sector_001
+loaded region_0031_sector_001
+loaded region_7321_sector_008
+loaded region_7323_sector_005
+loaded region_801032_sector_001
+loaded region_801100_sector_001
+loaded region_801101_sector_004
+loaded region_801112_sector_005
+loaded region_801121_sector_003
+loaded region_000_sector_001
+loaded region_000_sector_002
+loaded region_002_sector_001
+loaded region_002_sector_002
+loaded region_8002_sector_003
+loaded region_8012_sector_002
+loaded region_8013_sector_002
+loaded region_80200_sector_006
+loaded region_8021_sector_002
+<3e3 15.55 coverage 1.0 0.97196
+<3e3 17.55 coverage 1.0 0.96413
+<3e3 19.55 coverage 1.0 0.97232
+<3e3 20.05 coverage 1.0 0.97989
+<3e3 20.55 coverage 1.0 0.98148
+3e3-1e4 9.55 coverage 1.0 0.97849
+3e3-1e4 11.55 coverage 1.0 0.96535
+3e3-1e4 15.55 coverage 1.0 0.95937
+3e3-1e4 17.55 coverage 1.0 0.97118
+3e3-1e4 19.55 coverage 1.0 0.97734
+3e3-1e4 20.05 coverage 1.0 0.98055
+3e3-1e4 20.55 coverage 1.0 0.98224
+1e4-3e4 11.55 coverage 1.0 0.97633
+1e4-3e4 15.55 coverage 1.0 0.96131
+1e4-3e4 17.55 coverage 1.0 0.97628
+1e4-3e4 19.55 coverage 1.0 0.97833
+1e4-3e4 20.05 coverage 1.0 0.98036
+1e4-3e4 20.55 coverage 1.0 0.98151
+3e4-1e5 11.55 coverage 1.0 0.98198
+3e4-1e5 15.55 coverage 1.0 0.96677
+3e4-1e5 17.55 coverage 1.0 0.97889
+3e4-1e5 19.55 coverage 1.0 0.9789
+3e4-1e5 20.05 coverage 1.0 0.97995
+3e4-1e5 20.55 coverage 1.0 0.97538
+1e5-3e5 11.55 coverage 1.0 0.98824
+1e5-3e5 15.55 coverage 1.0 0.97072
+1e5-3e5 17.55 coverage 1.0 0.97892
+1e5-3e5 19.55 coverage 1.0 0.97089
+1e5-3e5 20.05 coverage 1.0 0.96664
+1e5-3e5 20.55 coverage 1.0 0.94964
+>3e5 11.55 coverage 1.0 0.93939
+>3e5 15.55 coverage 1.0 0.94433
+>3e5 17.55 coverage 1.0 0.94582
+>3e5 19.55 coverage 1.0 0.79835
+>3e5 20.05 coverage 0.9996337890625 0.70205
+>3e5 20.55 coverage 0.9635009765625 0.62184

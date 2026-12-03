@@ -1,0 +1,73 @@
+{
+  "n_sources": 60,
+  "reps": 100,
+  "fit_reps": 20,
+  "density_class": "3e3-1e4",
+  "max_abs_d_sigma": 0.0,
+  "max_abs_d_k": 0.0,
+  "max_abs_d_p": 0.0,
+  "sources_with_table_outside_dr4_window": 0,
+  "mean_n_epochs": {
+    "new": 76.441,
+    "ref": 76.42933333333333
+  },
+  "coverage_fraction": {
+    "new": 1.0,
+    "ref": 1.0
+  },
+  "triage_fraction_among_covered": {
+    "new": 0.8913333333333333,
+    "ref": 0.89
+  },
+  "noise_z": {
+    "ref": {
+      "mean": 0.007140089325585329,
+      "std": 0.9959060924492394,
+      "n": 4612
+    },
+    "new": {
+      "mean": 0.00025202691587486974,
+      "std": 1.0144065068720873,
+      "n": 4616
+    }
+  },
+  "noise_z_ks_vs_normal": {
+    "ref": 0.5726726052715938,
+    "new": 0.5860967950591653
+  },
+  "fit_status_counts": {
+    "new": {
+      "orbital": 1064,
+      "not_fitted": 136
+    },
+    "ref": {
+      "orbital": 1065,
+      "not_fitted": 135
+    }
+  },
+  "n_mean_pull_new_minus_ref": {
+    "mean": -0.015270740507291014,
+    "std": 0.9097064224734157,
+    "max_abs": 2.459073325080945
+  },
+  "downstream_rates": {
+    "ref": {
+      "pass triage": 0.8875,
+      "orbital fit": 0.8875,
+      "first-pass cuts": 0.6925,
+      "period within 5%": 0.7441666666666666
+    },
+    "new": {
+      "pass triage": 0.8866666666666667,
+      "orbital fit": 0.8866666666666667,
+      "first-pass cuts": 0.6816666666666666,
+      "period within 5%": 0.7433333333333333
+    }
+  },
+  "downstream_rate_z_new_minus_ref": {
+    "pass triage": -0.0644960540404887,
+    "orbital fit": -0.0644960540404887,
+    "first-pass cuts": -0.572293320173283,
+    "period within 5%": -0.04675724916842902
+  }
+}
