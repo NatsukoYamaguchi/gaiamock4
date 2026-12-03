@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
 import numpy as np
+from astropy.io import fits
 
 
 @dataclass
@@ -27,10 +28,15 @@ class DR4NoiseModel:
     example, but reject extrapolation. Sparse bins remain part of that recipe.
     The unchanged production lookup supplies k; missing support uses k=1.
     """
-    def __init__(self, reference_bundle):
-        root = Path(reference_bundle).resolve()
+    def __init__(self, reference_bundle=None, epoch_astrometry_grid=None):
+        package_data = Path(__file__).resolve().parents[2] / 'data'
+        root = Path(reference_bundle).resolve() if reference_bundle is not None else package_data
+        if epoch_astrometry_grid is None and reference_bundle is None:
+            epoch_astrometry_grid = package_data
         table = root / 'tables/epoch_error_vs_G.csv'
         lookup = root / 'code/reference/epoch_refit_20261117/lookup.py'
+        if not table.exists():
+            table = root / 'epoch_error_vs_G.csv'
         with table.open() as f:
             rows = list(csv.DictReader(f))
         pairs = sorted((float(r['G_lo'])+.05, float(r['sigma_formal_p50']))
@@ -39,19 +45,71 @@ class DR4NoiseModel:
         self.grid = np.asarray(pairs)
         if not len(pairs) or np.any(np.diff(self.grid[:, 0]) <= 0):
             raise ValueError('Invalid formal-error calibration grid')
-        spec = importlib.util.spec_from_file_location('_gaiamock_dr4_noise_lookup', lookup)
-        self.lookup = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(self.lookup)
-        self.provenance = {str(p): sha256(p.read_bytes()).hexdigest() for p in
-                           (table, lookup, lookup.parent/'epoch_scales.fits',
-                            lookup.parent/'dr4_rc3_fig6_u0_bins.csv')}
+        self.lookup = None
+        if lookup.exists():
+            spec = importlib.util.spec_from_file_location('_gaiamock_dr4_noise_lookup', lookup)
+            self.lookup = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(self.lookup)
+        provenance_paths = [table] + [p for p in
+            (lookup, lookup.parent/'epoch_scales.fits', lookup.parent/'dr4_rc3_fig6_u0_bins.csv') if p.exists()]
+        self.provenance = {str(p): sha256(p.read_bytes()).hexdigest() for p in provenance_paths}
+        # The DR4 v2 epoch release supersedes the older lookup.py scale grid.
+        # Keep the reference-bundle path for formal-error compatibility, while
+        # allowing the new grid to be supplied independently.
+        if epoch_astrometry_grid is not None:
+            grid_path = Path(epoch_astrometry_grid).resolve()
+            if grid_path.is_dir():
+                grid_path = grid_path / 'k_grid.fits'
+            err_path = grid_path.with_name('epoch_err_grid.fits')
+            if err_path.exists():
+                with fits.open(err_path, memmap=False) as hdul:
+                    ed = hdul[1].data
+                    en = {n.lower() for n in hdul[1].columns.names}
+                    if {'g', 'sigma_formal_med_mas'} <= en:
+                        eg = np.asarray(ed['g'], dtype=float)
+                        es = np.asarray(ed['sigma_formal_med_mas'], dtype=float)
+                        ok = np.isfinite(eg) & np.isfinite(es) & (es > 0)
+                        self.grid = np.column_stack((eg[ok], es[ok]))
+                        self.provenance[str(err_path)] = sha256(err_path.read_bytes()).hexdigest()
+            with fits.open(grid_path, memmap=False) as hdul:
+                data = hdul[1].data
+                names = {n.lower() for n in hdul[1].columns.names}
+                required = {'g', 'k_sel', 'n_sel', 'has_color'}
+                if not required <= names:
+                    raise ValueError('Invalid DR4 v2 k grid columns')
+                self.k_grid = {n.lower(): np.asarray(data[n]) for n in hdul[1].columns.names}
+            self.k_grid_path = grid_path
+            self.provenance[str(grid_path)] = sha256(grid_path.read_bytes()).hexdigest()
+        else:
+            self.k_grid = None
+
+    def _k_from_v2_grid(self, G, bp_rp):
+        d = self.k_grid
+        color = np.isfinite(bp_rp)
+        mask = (d['has_color'] == color) & (d['n_sel'] >= 20) & np.isfinite(d['k_sel']) & (d['k_sel'] > 0)
+        if color:
+            mask &= np.isfinite(d['bp_rp'])
+            x, y = d['g'][mask], d['bp_rp'][mask]
+            # Bilinear interpolation over the four nearest supported centers,
+            # with weights renormalized when a neighboring cell is absent.
+            dist = np.hypot(x - G, y - bp_rp)
+            ii = np.argsort(dist)[:4]
+        else:
+            x, y = d['g'][mask], np.zeros(np.count_nonzero(mask))
+            dist = np.abs(x - G)
+            ii = np.argsort(dist)[:2]
+        if len(ii) == 0:
+            return np.nan
+        w = 1.0 / np.maximum(dist[ii], 1e-12)
+        return float(np.exp(np.sum(w * np.log(d['k_sel'][mask][ii])) / np.sum(w)))
 
     def parameters(self, G, bp_rp):
         """Return scalar (formal sigma in mas, k, fallback flag)."""
         if not np.isfinite(G) or not self.grid[0, 0] <= G <= self.grid[-1, 0]:
             raise ValueError('G outside formal-error calibration support')
         formal = float(np.interp(G, self.grid[:, 0], self.grid[:, 1]))
-        raw = float(self.lookup.epoch_error_scale(G, bp_rp, ccd_mask=0x50))
+        raw = (self._k_from_v2_grid(G, bp_rp) if self.k_grid is not None
+               else float(self.lookup.epoch_error_scale(G, bp_rp, ccd_mask=0x50)))
         fallback = not np.isfinite(raw)
         k = 1. if fallback else raw
         if k <= 0:

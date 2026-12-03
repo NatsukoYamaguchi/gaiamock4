@@ -51,7 +51,7 @@ packages = ["gaiamock"]
 gaiamock = ["*.c"]
 
 [tool.setuptools.package-data]
-gaiamock = ["_sources/*.tar.gz"]
+gaiamock = ["_sources/*.tar.gz", "../data/*.fits", "../data/*.csv"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

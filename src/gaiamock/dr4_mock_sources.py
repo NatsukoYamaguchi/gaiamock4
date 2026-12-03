@@ -74,7 +74,7 @@ class DR4MockSourceGenerator:
     Integrates epoch sampling, formal errors, scale factors, signal generation,
     and noise, matching the reference pipeline's behavior.
     """
-    def __init__(self, retention_table, reference_bundle):
+    def __init__(self, retention_table, reference_bundle=None, epoch_astrometry_grid=None):
         """Initialize generator with calibration data.
 
         Args:
@@ -82,7 +82,7 @@ class DR4MockSourceGenerator:
             reference_bundle: Path to reference DR4 bundle (for noise calibration)
         """
         self.retention = DR4Retention(retention_table)
-        self.noise_model = DR4NoiseModel(reference_bundle)
+        self.noise_model = DR4NoiseModel(reference_bundle, epoch_astrometry_grid)
         self.c_funcs = read_in_C_functions()
 
     def generate(self, ra, dec, G, bp_rp, parallax, pmra, pmdec,
